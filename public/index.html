@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeefe8">
+  <meta name="description" content="How washed are you? 25 questions on FRC history, game rules, and control systems. Find out and share your score.">
+  <meta property="og:title" content="The FRC Alumni Washed Test">
+  <meta property="og:description" content="25 questions. One score from 0.0 to 10.0. How washed are you?">
+  <title>The FRC Alumni Washed Test</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <div class="brand">How washed are you?</div>
+    <nav class="header-actions" aria-label="Quiz controls">
+      <button id="home" class="button secondary home-link" type="button"><span class="home-icon" aria-hidden="true"></span>Home</button>
+      <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-option"><span class="sun-icon" aria-hidden="true"></span></span>
+        <span class="theme-option"><span class="moon-icon" aria-hidden="true"></span></span>
+      </button>
+      <a class="button secondary leaderboard-link" href="#leaderboard">Leaderboard</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <section id="intro" class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span> THE FRC ALUMNI QUIZ</p>
+        <h1 id="intro-title">How washed<br>are <em>you?</em></h1>
+        <p class="intro-description">From seat-belted human players to shifting HUBS. See what you still remember about FRC history, game rules, and the hardware that got you through queue.</p>
+        <button id="start" class="button primary" type="button">Start the test <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="instrument" aria-label="Washed scale, from 0.0 not washed to 10.0 absolutely washed">
+        <div class="instrument-head" aria-hidden="true"><span>WASHED METER</span><span class="instrument-live"><i></i> READY</span></div>
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-ticks"></div>
+          <div class="gauge-track"></div>
+          <div class="gauge-core">
+            <span class="gauge-question">?</span>
+            <span class="gauge-scale">OUT OF 10</span>
+          </div>
+          <div class="gauge-needle"></div>
+        </div>
+        <div class="instrument-scale" aria-hidden="true">
+          <div><strong>0.0</strong><span>NOT WASHED</span></div>
+          <div><strong>10.0</strong><span>ABSOLUTELY WASHED</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="quiz" class="quiz" aria-labelledby="question-title" hidden>
+      <div class="quiz-top">
+        <div><p id="question-era" class="eyebrow"></p><p id="question-counter" class="counter"></p></div>
+        <progress id="progress" max="25" value="0" aria-label="Questions answered"></progress>
+        <span id="progress-label" class="progress-label"></span>
+      </div>
+      <div class="question-card">
+        <h1 id="question-title" tabindex="-1"></h1>
+        <p id="question-prompt"></p>
+        <form id="answer-form">
+          <fieldset>
+            <legend class="sr-only">Choose one answer</legend>
+            <div id="choices"></div>
+          </fieldset>
+          <div class="quiz-actions">
+            <button id="back" class="button secondary" type="button"><span aria-hidden="true">←</span> Back</button>
+            <button id="next" class="button primary" type="submit">Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <div class="result-card">
+        <div class="result-main">
+          <p class="eyebrow"><span></span> YOUR WASHED SCORE</p>
+          <h1 id="result-title" tabindex="-1"></h1>
+          <p id="result-description"></p>
+          <div class="result-actions">
+            <button id="copy-result" class="button primary" type="button">Copy result <span aria-hidden="true">↗</span></button>
+            <button id="download" class="button dark-secondary" type="button">Download card <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <div class="score-display">
+          <div><strong id="score"></strong><span> / 10.0</span></div>
+          <div class="score-track" aria-hidden="true"><span id="score-fill"></span></div>
+          <div class="score-labels"><span>NOT WASHED</span><span>ABSOLUTELY WASHED</span></div>
+        </div>
+      </div>
+      <div class="result-stats" id="result-stats"></div>
+      <div class="submit-panel">
+        <div>
+          <h2>Join the leaderboard</h2>
+          <p>Optional. Your display name and score will be public.</p>
+        </div>
+        <form id="leaderboard-form">
+          <label class="sr-only" for="player-name">Display name</label>
+          <input id="player-name" name="playerName" placeholder="Display name" required maxlength="40">
+          <button class="button primary" type="submit" id="submit-score">Post score</button>
+        </form>
+        <p id="submission-status" class="submission-status" role="status" hidden></p>
+      </div>
+      <div class="result-bottom">
+        <details id="review"><summary>Review all 25 answers</summary><ol id="review-list"></ol></details>
+        <button id="restart" class="button secondary" type="button">Take it again <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+    <section id="leaderboard" class="leaderboard" aria-labelledby="leaderboard-title" hidden>
+      <div class="leaderboard-heading">
+        <h1 id="leaderboard-title" tabindex="-1">Leaderboard</h1>
+        <a id="return-to-quiz" class="button secondary" href="#">Back to quiz</a>
+      </div>
+      <p>Lowest washed score ranks first. Ties go to more correct answers.</p>
+      <div class="leaderboard-card">
+        <p id="leaderboard-status" role="status"></p>
+        <button id="retry-leaderboard" class="button secondary" type="button" hidden>Try again</button>
+        <table id="leaderboard-table" hidden>
+          <caption class="sr-only">Top 100 quiz scores</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Washed</th><th scope="col">Correct</th></tr></thead>
+          <tbody id="leaderboard-entries"></tbody>
+        </table>
+      </div>
+    </section>
+    <noscript><p>This quiz needs JavaScript to run and score your answers.</p></noscript>
+  </main>
+  <footer class="site-footer shell">
+    <span>THE WASHED TEST</span>
+    <div class="footer-credit">
+      <a href="https://angelbotics.org">Created by Garrett Calkins, FRC 1339</a>
+      <span>Yes this is AI slop. No I do not feel bad</span>
+    </div>
+  </footer>
+  <p id="announcement" role="status" class="toast" hidden></p>
+</body>
+</html>
